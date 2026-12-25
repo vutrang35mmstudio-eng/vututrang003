@@ -11,6 +11,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#151515,#f2efec);--mute:light-dark(#5d5a57,#aaa5a0);--line:light-dark(#e6e2de,#2c2a28);--soft:light-dark(#f4f1ee,#1b1a19);--acc:light-dark(#c3242c,#ff5a5f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
@@ -55,6 +56,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 .grid figcaption{position:absolute;inset:auto 0 0;padding:28px 14px 12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
 .grid figure:hover figcaption,.grid figure:focus-within figcaption{opacity:1}
 @media(hover:none){.grid figcaption{opacity:1}}
+.albs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.acard{display:flex;flex-direction:column;gap:4px;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.acard .cov{display:block;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:var(--soft);margin-bottom:8px}
+.acard img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.acard:hover img{transform:scale(1.04)}
+.acard b{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600;line-height:1.2}
+.acard small{color:var(--mute);font-size:14px}
+.albhd{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.albhd h3{font-family:"Playfair Display",Georgia,serif;font-size:28px;margin:0}
+.back{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
 .duo{background:var(--soft)}
 .edbtn{position:fixed;right:16px;bottom:16px;z-index:15;min-height:48px;padding:0 22px;border-radius:99px;border:0;background:var(--acc);color:#fff;font:inherit;font-weight:500;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .addbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.addbar label{cursor:pointer}#upmsg{color:var(--mute)}
@@ -135,6 +146,8 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
 <section class="band" id="tac-pham" style="padding-top:0"><div class="wrap">
   <div class="ghd"><h2>Album ảnh</h2><div class="tabs" id="tabs" role="group" aria-label="Lọc theo danh mục"></div></div>
   <div class="addbar" id="addbar" hidden><label class="btn" for="up">+ Thêm ảnh vào album này</label><input type="file" id="up" accept="image/*" multiple hidden><span id="upmsg" role="status"></span></div>
+  <div class="albs" id="albs"></div>
+  <div class="albhd" id="albhd" hidden><button type="button" class="back" id="back">← Tất cả album</button><h3 id="albname"></h3></div>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" hidden><h3>Album đang được cập nhật</h3><p>Ảnh mới của mục này sẽ sớm có mặt. Bạn muốn xem thêm ảnh mẫu, cứ nhắn mình nhé.</p><a class="btn ghost" href="#lien-he">Nhắn để xem ảnh mẫu</a></div>
 </div></section>
@@ -186,18 +199,14 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
   <button id="lbn" aria-label="Ảnh sau">›</button>
 </div>
 
+<script src="albums.js"></script>
 <script>
 {
 const cats={canhan:'Ảnh cá nhân',couple:'Ảnh couple',bau:'Ảnh bầu'};
-const P=[
- ['anh-1706','canhan','Tóc đỏ nâu, phông trắng'],
- ['anh-1707','canhan','Áo sơ mi trắng, tông sáng'],
- ['anh-1710','canhan','Chân dung trắng đen'],
- ['anh-1711','canhan','Váy trắng, phông trơn'],
- ['anh-1708','canhan','Hoa loa kèn, ánh sáng ấm'],
- ['anh-1709','canhan','Street style Sài Gòn'],
- ['anh-1712','canhan','Lan rừng, công viên chiều']
-].map(([f,c,t],n)=>({id:'b-'+f,src:'img/'+f+'.jpg',c,t,o:n}));
+const HERO=[['anh-1706','Tóc đỏ nâu, phông trắng'],['anh-1708','Hoa loa kèn, ánh sáng ấm'],['anh-1709','Street style Sài Gòn']].map(([f,t])=>({src:'img/'+f+'.jpg',t}));
+/* Album lấy từ file albums.js */
+const P=(Array.isArray(window.ALBUMS)?window.ALBUMS:[]).flatMap((x,k)=>{const c=cats[x.muc]?x.muc:'canhan',dir='anh/'+String(x.thumuc||'').replace(/^\/+|\/+$/g,'')+'/';return(Array.isArray(x.anh)?x.anh:[]).map((f,n)=>({id:'a'+k+'-'+n,src:dir+String(f),c,t:String(x.ten||'')+' · '+(n+1),al:String(x.ten||'Album')}))});
+const slug=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const A=[
  ['minh-hoa-1','Minh họa: chasi'],['minh-hoa-2','Minh họa: maile'],['minh-hoa-3','Minh họa: ngán'],['minh-hoa-4','Minh họa: nhun'],
  ['minh-hoa-5','Minh họa: lucie'],['minh-hoa-6','Minh họa: thư'],['minh-hoa-7','Minh họa: maikhoi'],['giay-goi-qua','Giấy gói quà Giáng sinh in 50×70 cm']
@@ -206,16 +215,18 @@ const D={brand:'Chasi studio',hl:'',intro:'',ways:[['Điện thoại / Zalo','09
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const okHref=h=>/^(https:\/\/|mailto:|tel:)/i.test(h||'');
-let S=JSON.parse(JSON.stringify(D)),U=[],cur='canhan',list=[],idx=0,ed=false,db=null,assets=null,sLoaded=false,sVer=null;
+let S=JSON.parse(JSON.stringify(D)),U=[],cur='canhan',alb=null,list=[],idx=0,ed=false,db=null,assets=null,sLoaded=false,sVer=null;
 
 $('yr').textContent=new Date().getFullYear();
-$('heroPics').innerHTML=[0,4,2].map(i=>`<button data-i="${i}" aria-label="Phóng to: ${esc(P[i].t)}"><img src="${P[i].src}" alt="${esc(P[i].t)}"></button>`).join('');
+$('heroPics').innerHTML=HERO.map((p,i)=>`<button data-i="${i}" aria-label="Phóng to: ${esc(p.t)}"><img src="${p.src}" alt="${esc(p.t)}"></button>`).join('');
 
 function photos(c){
   const b=P.filter(p=>!S.hidden.includes(p.id)).map(p=>({...p,c:S.alb[p.id]||p.c,t:S.caps[p.id]??p.t,own:false}));
   const u=U.map(p=>({...p,own:true}));
-  return b.concat(u).filter(p=>p.c===c);
+  return b.concat(u).filter(p=>p.c===c).map(p=>({...p,al:p.al||'Ảnh khác'}));
 }
+function albums(c){const m=new Map();for(const p of photos(c)){if(!m.has(p.al))m.set(p.al,[]);m.get(p.al).push(p)}return[...m].map(([n,ps])=>({n,ps}))}
+function view(){const ps=photos(cur);return alb?ps.filter(p=>p.al===alb):ps}
 function applyInfo(){
   const br=$('brand');
   if(S.brand&&S.brand!==D.brand){br.textContent=S.brand}
@@ -224,25 +235,35 @@ function applyInfo(){
   $('ways').innerHTML=S.ways.filter(w=>w[1]).map(([k,v,h])=>`<li><span>${esc(k)}</span>${okHref(h)?`<a href="${esc(h)}" target="_blank" rel="noopener">${esc(v)}</a>`:`<b>${esc(v)}</b>`}</li>`).join('');
   document.querySelector('.note').hidden=JSON.stringify(S.ways)!==JSON.stringify(D.ways);
 }
-function drawTabs(){$('tabs').innerHTML=Object.entries(cats).map(([k,v])=>`<button data-c="${k}" aria-pressed="${k===cur}">${v} <small>${photos(k).length}</small></button>`).join('')}
+function drawTabs(){$('tabs').innerHTML=Object.entries(cats).map(([k,v])=>`<button data-c="${k}" aria-pressed="${k===cur}">${v} <small>${albums(k).length} album</small></button>`).join('')}
 const opts=c=>Object.entries(cats).map(([k,v])=>`<option value="${k}"${k===c?' selected':''}>${v}</option>`).join('');
 function draw(){
-  list=photos(cur);
+  const al=albums(cur);
+  if(alb&&!al.some(a=>a.n===alb))alb=null;
+  const inA=!!alb||ed;
+  list=view();
+  $('albs').hidden=inA;$('albhd').hidden=!alb||ed;$('grid').hidden=!inA;
+  if(alb)$('albname').textContent=alb;
+  $('albs').innerHTML=inA?'':al.map(a=>`<button class="acard" data-al="${esc(a.n)}"><span class="cov"><img src="${esc(a.ps[0].src)}" alt="" loading="lazy"></span><b>${esc(a.n)}</b><small>${a.ps.length} ảnh</small></button>`).join('');
   $('empty').hidden=list.length>0||ed;
   $('grid').innerHTML=list.map((p,i)=>`<figure data-id="${esc(p.id)}"><button data-g="${i}" aria-label="Phóng to: ${esc(p.t)}"><img src="${esc(p.src)}" alt="${esc(p.t)}" loading="lazy"></button><figcaption>${esc(p.t)}</figcaption>${ed?`<div class="ctl"><input aria-label="Chú thích" data-cap value="${esc(p.t)}" placeholder="Chú thích ảnh"><div><select aria-label="Chuyển album" data-alb>${opts(p.c)}</select><button type="button" data-del>Xóa</button></div></div>`:''}</figure>`).join('');
   drawTabs();
 }
-function setCat(c){cur=c;draw();try{localStorage.setItem('pf-album',c)}catch(e){}}
+function setHash(){try{history.replaceState(null,'',alb?'#album/'+cur+'/'+slug(alb):'#tac-pham')}catch(e){}}
+function openAlb(n){alb=n;draw();setHash();$('tac-pham').scrollIntoView()}
+$('albs').addEventListener('click',e=>{const b=e.target.closest('[data-al]');if(b)openAlb(b.dataset.al)});
+$('back').addEventListener('click',()=>{alb=null;draw();setHash();$('tac-pham').scrollIntoView()});
+function setCat(c){cur=c;alb=null;draw();setHash();try{localStorage.setItem('pf-album',c)}catch(e){}}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCat(b.dataset.c)});
 $('strip').innerHTML=A.map((p,i)=>`<button data-a="${i}" aria-label="Phóng to: ${esc(p.t)}"><img src="${p.src}" alt="${esc(p.t)}" loading="lazy"></button>`).join('');
 $('strip').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)open(A,+b.dataset.a)});
 
 function show(){const p=list[idx];$('lbi').src=p.src;$('lbi').alt=p.t;$('lbc').textContent=`${p.t} · ${idx+1}/${list.length}`}
 function open(arr,i){list=arr;idx=i;show();$('lb').classList.add('on');document.body.style.overflow='hidden';$('lbx').focus()}
-function close(){$('lb').classList.remove('on');document.body.style.overflow='';list=photos(cur)}
+function close(){$('lb').classList.remove('on');document.body.style.overflow='';list=view()}
 function step(d){idx=(idx+d+list.length)%list.length;show()}
 $('grid').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)open(list,+b.dataset.g)});
-$('heroPics').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)open(P,+b.dataset.i)});
+$('heroPics').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)open(HERO,+b.dataset.i)});
 $('lbx').addEventListener('click',close);
 $('lbp').addEventListener('click',()=>step(-1));
 $('lbn').addEventListener('click',()=>step(1));
@@ -254,6 +275,7 @@ $('lb').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTo
 addEventListener('claude:export',e=>e.detail.setRows('#grid',Object.keys(cats).flatMap(k=>photos(k)).map(p=>({'Ảnh':p.t,'Album':cats[p.c]}))));
 
 try{const s=localStorage.getItem('pf-album');if(s&&cats[s])cur=s}catch(e){}
+{const m=location.hash.match(/^#album\/(\w+)\/(.+)$/);if(m&&cats[m[1]]){cur=m[1];const a=albums(cur).find(a=>slug(a.n)===m[2]);if(a){alb=a.n;addEventListener('load',()=>$('tac-pham').scrollIntoView())}}}
 applyInfo();draw();
 
 /* ---- saved content and edit mode ---- */
