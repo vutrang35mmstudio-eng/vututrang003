@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chasi photo portfolio</title>
+<meta name="claude:search" content="Trang portfolio nhiếp ảnh và retouch chân dung, chia album ảnh cá nhân, ảnh couple và ảnh bầu, kèm tranh minh họa. Khách xem ảnh theo từng album; chủ trang có nút chỉnh sửa để sửa chữ, liên hệ và tải ảnh lên, bấm vào để phóng to xem từng tấm và lướt qua lại. Nền trắng, chữ đen, điểm nhấn đỏ son, kiểu tạp chí thời trang. Còn gọi là gallery ảnh, trang show ảnh, photographer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Be+Vietnam+Pro:wght@400;500;700&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#151515,#f2efec);--mute:light-dark(#5d5a57,#aaa5a0);--line:light-dark(#e6e2de,#2c2a28);--soft:light-dark(#f4f1ee,#1b1a19);--acc:light-dark(#c3242c,#ff5a5f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,.brand{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.5vw,48px)}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:26px;font-style:italic;font-weight:500;text-decoration:none;margin-inline-end:auto}
+.brand b{color:var(--acc);font-style:normal}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:8px 12px;border-radius:99px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--soft)}
+nav a.cta{background:var(--ink);color:var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,6.5vw,80px)}
+.hero h1 em{font-weight:500}
+.hero p{font-size:18px;color:var(--mute);max-width:34em;margin:20px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--acc);color:#fff;text-decoration:none;font-weight:500;border:0;font:inherit;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.stack3{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:clamp(380px,62vh,640px)}
+.stack3 button{padding:0;border:0;background:var(--soft);overflow:hidden;cursor:zoom-in;border-radius:4px}
+.stack3 button:first-child{grid-row:span 2}
+.stack3 img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.stack3 button:hover img{transform:scale(1.04)}
+.stats{display:flex;gap:clamp(20px,4vw,48px);margin-top:36px;flex-wrap:wrap}
+.stats b{display:block;font-family:"Playfair Display",serif;font-size:34px;line-height:1}
+.stats span{font-size:14px;color:var(--mute)}
+.ghd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grid{columns:3 280px;column-gap:14px}
+.grid figure{break-inside:avoid;margin:0 0 14px;position:relative;overflow:hidden;border-radius:4px;background:var(--soft)}
+.grid button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.grid img{width:100%;height:auto;transition:transform .6s}
+.grid figure:hover img{transform:scale(1.03)}
+.grid figcaption{position:absolute;inset:auto 0 0;padding:28px 14px 12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.grid figure:hover figcaption,.grid figure:focus-within figcaption{opacity:1}
+@media(hover:none){.grid figcaption{opacity:1}}
+.duo{background:var(--soft)}
+.edbtn{position:fixed;right:16px;bottom:16px;z-index:15;min-height:48px;padding:0 22px;border-radius:99px;border:0;background:var(--acc);color:#fff;font:inherit;font-weight:500;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.addbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.addbar label{cursor:pointer}#upmsg{color:var(--mute)}
+.ctl{display:grid;gap:6px;padding:8px;background:var(--bg);border:1px solid var(--line);border-top:0}
+.ctl input,.ctl select,.editor input,.editor textarea{font:inherit;font-size:16px;width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.ctl div{display:flex;gap:6px}.ctl select{flex:1}
+.ctl button{font:inherit;font-size:14px;min-height:40px;padding:0 12px;border-radius:6px;border:1.5px solid var(--acc);background:none;color:var(--acc);cursor:pointer;white-space:nowrap}
+.ctl button.sure{background:var(--acc);color:#fff}
+.editing .grid figcaption{display:none}
+.editor{background:var(--soft);border-top:3px solid var(--acc)}
+.editor .hint{color:var(--mute);max-width:46em}
+#ef{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+#ef label{display:grid;gap:6px;font-weight:500}#ef .full{grid-column:1/-1}
+#ef fieldset{border:1.5px solid var(--line);border-radius:8px;padding:12px 16px}
+#ef legend{font-weight:500;padding:0 6px}
+.wr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr);gap:8px;margin-bottom:8px}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}#emsg{color:var(--mute)}
+@media(max-width:600px){#ef{grid-template-columns:minmax(0,1fr)}.wr{grid-template-columns:minmax(0,1fr)}.wr{padding-bottom:10px;border-bottom:1px solid var(--line)}}
+.empty{border:1.5px dashed var(--line);border-radius:8px;padding:clamp(28px,5vw,56px);text-align:center}.empty h3{margin:0 0 8px;font-size:22px}.empty p{color:var(--mute);margin:0 auto 20px;max-width:32em}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 8px;margin-top:20px}.strip button{flex:none;width:clamp(110px,14vw,150px);padding:0;border:0;background:#fff;border-radius:4px;overflow:hidden;cursor:zoom-in;scroll-snap-align:start}.strip img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.duo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:center}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.pair figure{margin:0}.pair img{border-radius:4px;aspect-ratio:4/5;object-fit:cover;width:100%;background:#fff}
+.pair figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.duo p{color:var(--mute);font-size:17px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
+.svc div{border-top:2px solid var(--ink);padding-top:16px}
+.svc h3{margin:0 0 8px;font-size:20px}
+.svc p{margin:0;color:var(--mute)}
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.contact h2{font-size:clamp(36px,5.5vw,64px)}
+.contact p{opacity:.75;font-size:17px}
+.ways{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.ways li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 20%,transparent);flex-wrap:wrap}
+.ways span{opacity:.65}.ways a{text-decoration:none;font-weight:500}
+.note{font-size:13px;opacity:.55;margin-top:12px}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);text-align:center}
+#lb{position:fixed;inset:0;z-index:20;background:rgba(10,10,10,.95);display:none;align-items:center;justify-content:center;flex-direction:column;padding:56px 12px 16px}
+#lb.on{display:flex}
+#lb img{max-height:calc(100% - 50px);max-width:100%;object-fit:contain;user-select:none}
+#lb p{color:#eee;margin:12px 0 0;font-size:15px;text-align:center}
+#lb button{position:absolute;width:48px;height:48px;border-radius:99px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:26px;cursor:pointer;line-height:1}
+#lb button:hover{background:rgba(255,255,255,.25)}
+#lbx{top:10px;right:10px}#lbp{left:10px;top:50%}#lbn{right:10px;top:50%}
+@media(max-width:820px){.hero,.duo .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.stack3{height:clamp(320px,70vw,520px)}}
+@media(max-width:560px){nav a:not(.cta){display:none}.grid{columns:2;column-gap:8px}.grid figure{margin-bottom:8px}#lbp,#lbn{top:auto;bottom:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top" id="brand">Chasi<b>.</b> studio</a>
+  <nav><a href="#tac-pham">Tác phẩm</a><a href="#dich-vu">Dịch vụ</a><a class="cta" href="#lien-he">Đặt lịch</a></nav>
+</div></header>
+
+<section class="band editor" id="editor" hidden><div class="wrap">
+  <h2>Chỉnh sửa thông tin trang</h2>
+  <p class="hint">Chỉ bạn thấy phần này. Sửa xong bấm Lưu. Ảnh thì sửa ngay trong từng album phía trên: đổi chú thích, chuyển album, xóa, hoặc bấm “Thêm ảnh”.</p>
+  <form id="ef">
+    <label>Tên thương hiệu<input id="e-brand" maxlength="60"></label>
+    <label>Câu tiêu đề lớn<input id="e-hl" maxlength="120"></label>
+    <label class="full">Đoạn giới thiệu<textarea id="e-intro" rows="3" maxlength="600"></textarea></label>
+    <fieldset class="full"><legend>Liên hệ (để trống ô nào thì ẩn dòng đó)</legend><div id="e-ways"></div></fieldset>
+    <div class="full row"><button class="btn" type="submit">Lưu thay đổi</button><span id="emsg" role="status"></span></div>
+  </form>
+</div></section>
+
+<section class="band" id="top"><div class="wrap hero">
+  <div>
+    <h1 id="hl">Ảnh có <em>cảm xúc</em>, chỉnh màu có gu.</h1>
+    <p id="intro">Chụp ảnh cá nhân, ảnh couple và ảnh bầu, ở studio hoặc ngoại cảnh. Retouch da tự nhiên, chỉnh màu theo tông riêng cho từng người, làm kỹ từ lúc lên concept tới tấm cuối cùng.</p>
+    <div class="btns"><a class="btn" href="#tac-pham">Xem tác phẩm</a><a class="btn ghost" href="#lien-he">Liên hệ đặt lịch</a></div>
+  </div>
+  <div class="stack3" id="heroPics"></div>
+</div></section>
+
+<section class="band" id="tac-pham" style="padding-top:0"><div class="wrap">
+  <div class="ghd"><h2>Album ảnh</h2><div class="tabs" id="tabs" role="group" aria-label="Lọc theo danh mục"></div></div>
+  <div class="addbar" id="addbar" hidden><label class="btn" for="up">+ Thêm ảnh vào album này</label><input type="file" id="up" accept="image/*" multiple hidden><span id="upmsg" role="status"></span></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden><h3>Album đang được cập nhật</h3><p>Ảnh mới của mục này sẽ sớm có mặt. Bạn muốn xem thêm ảnh mẫu, cứ nhắn mình nhé.</p><a class="btn ghost" href="#lien-he">Nhắn để xem ảnh mẫu</a></div>
+</div></section>
+
+<section class="band duo"><div class="wrap">
+  <div>
+    <h2>Từ ảnh chụp thành tranh vẽ</h2>
+    <p>Ngoài chụp và retouch, mình còn vẽ chân dung minh họa từ chính ảnh của bạn, giữ đúng thần thái, kiểu tóc và trang phục. Hợp để làm avatar, thiệp, quà tặng hay in lên giấy gói quà.</p>
+    <div class="strip" id="strip" aria-label="Tranh minh họa và thiết kế"></div>
+  </div>
+  <div class="pair">
+    <figure><img src="img/anh-1706.jpg" alt="Ảnh chân dung gốc, tóc đỏ nâu đeo kính" loading="lazy"><figcaption>Ảnh chụp</figcaption></figure>
+    <figure><img src="img/minh-hoa-1.jpg" alt="Tranh minh họa vẽ lại từ ảnh chân dung" loading="lazy"><figcaption>Tranh minh họa</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="dich-vu"><div class="wrap">
+  <h2>Dịch vụ</h2>
+  <div class="svc">
+    <div><h3>Ảnh cá nhân</h3><p>Chân dung studio phông trơn hoặc ngoại cảnh phố, công viên. Tư vấn trang phục, tạo dáng trong buổi chụp.</p></div>
+    <div><h3>Ảnh couple</h3><p>Ghi lại khoảnh khắc tự nhiên của hai bạn: hẹn hò, kỷ niệm, pre-wedding nhẹ nhàng.</p></div>
+    <div><h3>Ảnh bầu</h3><p>Bộ ảnh mẹ bầu dịu dàng, có thể chụp cùng ba và các bé. Lịch chụp linh hoạt theo sức khỏe của mẹ.</p></div>
+    <div><h3>Retouch & minh họa</h3><p>Làm da tự nhiên giữ texture, chỉnh màu theo tông riêng. Vẽ chân dung minh họa và thiết kế quà tặng từ ảnh.</p></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="lien-he"><div class="wrap">
+  <div>
+    <h2>Mình cùng làm một bộ ảnh nhé?</h2>
+    <p>Nhắn cho mình ngày bạn muốn chụp, phong cách bạn thích và vài ảnh tham khảo. Mình sẽ gửi báo giá và lịch trống trong ngày.</p>
+  </div>
+  <div>
+    <ul class="ways" id="ways"></ul>
+    <p class="note">Thông tin liên hệ đang là mẫu, sẽ được thay bằng thông tin thật.</p>
+  </div>
+</div></section>
+
+
+
+<button id="edbtn" class="edbtn" hidden>Chỉnh sửa trang</button>
+
+<footer>© <span id="yr"></span> Chasi studio · Ảnh và minh họa thuộc bản quyền tác giả</footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh">
+  <button id="lbx" aria-label="Đóng">×</button>
+  <button id="lbp" aria-label="Ảnh trước">‹</button>
+  <img id="lbi" alt="">
+  <p id="lbc"></p>
+  <button id="lbn" aria-label="Ảnh sau">›</button>
+</div>
+
+<script>
+{
+const cats={canhan:'Ảnh cá nhân',couple:'Ảnh couple',bau:'Ảnh bầu'};
+const P=[
+ ['anh-1706','canhan','Tóc đỏ nâu, phông trắng'],
+ ['anh-1707','canhan','Áo sơ mi trắng, tông sáng'],
+ ['anh-1710','canhan','Chân dung trắng đen'],
+ ['anh-1711','canhan','Váy trắng, phông trơn'],
+ ['anh-1708','canhan','Hoa loa kèn, ánh sáng ấm'],
+ ['anh-1709','canhan','Street style Sài Gòn'],
+ ['anh-1712','canhan','Lan rừng, công viên chiều']
+].map(([f,c,t],n)=>({id:'b-'+f,src:'img/'+f+'.jpg',c,t,o:n}));
+const A=[
+ ['minh-hoa-1','Minh họa: chasi'],['minh-hoa-2','Minh họa: maile'],['minh-hoa-3','Minh họa: ngán'],['minh-hoa-4','Minh họa: nhun'],
+ ['minh-hoa-5','Minh họa: lucie'],['minh-hoa-6','Minh họa: thư'],['minh-hoa-7','Minh họa: maikhoi'],['giay-goi-qua','Giấy gói quà Giáng sinh in 50×70 cm']
+].map(([f,t])=>({src:'img/'+f+'.jpg',t}));
+const D={brand:'Chasi studio',hl:'',intro:'',ways:[['Điện thoại / Zalo','0900 000 000','tel:0900000000'],['Instagram','@chasi.studio','https://instagram.com/'],['Facebook','fb.com/chasi.studio','https://facebook.com/'],['Email','hello@chasi.studio','mailto:hello@chasi.studio'],['Khu vực','TP. Hồ Chí Minh','']],hidden:[],caps:{},alb:{}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const okHref=h=>/^(https:\/\/|mailto:|tel:)/i.test(h||'');
+let S=JSON.parse(JSON.stringify(D)),U=[],cur='canhan',list=[],idx=0,ed=false,db=null,assets=null,sLoaded=false,sVer=null;
+
+$('yr').textContent=new Date().getFullYear();
+$('heroPics').innerHTML=[0,4,2].map(i=>`<button data-i="${i}" aria-label="Phóng to: ${esc(P[i].t)}"><img src="${P[i].src}" alt="${esc(P[i].t)}"></button>`).join('');
+
+function photos(c){
+  const b=P.filter(p=>!S.hidden.includes(p.id)).map(p=>({...p,c:S.alb[p.id]||p.c,t:S.caps[p.id]??p.t,own:false}));
+  const u=U.map(p=>({...p,own:true}));
+  return b.concat(u).filter(p=>p.c===c);
+}
+function applyInfo(){
+  const br=$('brand');
+  if(S.brand&&S.brand!==D.brand){br.textContent=S.brand}
+  if(S.hl)$('hl').textContent=S.hl;
+  if(S.intro)$('intro').textContent=S.intro;
+  $('ways').innerHTML=S.ways.filter(w=>w[1]).map(([k,v,h])=>`<li><span>${esc(k)}</span>${okHref(h)?`<a href="${esc(h)}" target="_blank" rel="noopener">${esc(v)}</a>`:`<b>${esc(v)}</b>`}</li>`).join('');
+  document.querySelector('.note').hidden=JSON.stringify(S.ways)!==JSON.stringify(D.ways);
+}
+function drawTabs(){$('tabs').innerHTML=Object.entries(cats).map(([k,v])=>`<button data-c="${k}" aria-pressed="${k===cur}">${v} <small>${photos(k).length}</small></button>`).join('')}
+const opts=c=>Object.entries(cats).map(([k,v])=>`<option value="${k}"${k===c?' selected':''}>${v}</option>`).join('');
+function draw(){
+  list=photos(cur);
+  $('empty').hidden=list.length>0||ed;
+  $('grid').innerHTML=list.map((p,i)=>`<figure data-id="${esc(p.id)}"><button data-g="${i}" aria-label="Phóng to: ${esc(p.t)}"><img src="${esc(p.src)}" alt="${esc(p.t)}" loading="lazy"></button><figcaption>${esc(p.t)}</figcaption>${ed?`<div class="ctl"><input aria-label="Chú thích" data-cap value="${esc(p.t)}" placeholder="Chú thích ảnh"><div><select aria-label="Chuyển album" data-alb>${opts(p.c)}</select><button type="button" data-del>Xóa</button></div></div>`:''}</figure>`).join('');
+  drawTabs();
+}
+function setCat(c){cur=c;draw();try{localStorage.setItem('pf-album',c)}catch(e){}}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCat(b.dataset.c)});
+$('strip').innerHTML=A.map((p,i)=>`<button data-a="${i}" aria-label="Phóng to: ${esc(p.t)}"><img src="${p.src}" alt="${esc(p.t)}" loading="lazy"></button>`).join('');
+$('strip').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)open(A,+b.dataset.a)});
+
+function show(){const p=list[idx];$('lbi').src=p.src;$('lbi').alt=p.t;$('lbc').textContent=`${p.t} · ${idx+1}/${list.length}`}
+function open(arr,i){list=arr;idx=i;show();$('lb').classList.add('on');document.body.style.overflow='hidden';$('lbx').focus()}
+function close(){$('lb').classList.remove('on');document.body.style.overflow='';list=photos(cur)}
+function step(d){idx=(idx+d+list.length)%list.length;show()}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)open(list,+b.dataset.g)});
+$('heroPics').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)open(P,+b.dataset.i)});
+$('lbx').addEventListener('click',close);
+$('lbp').addEventListener('click',()=>step(-1));
+$('lbn').addEventListener('click',()=>step(1));
+$('lb').addEventListener('click',e=>{if(e.target.id==='lb')close()});
+addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+let sx=null;
+$('lb').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('lb').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx<0?1:-1);sx=null});
+addEventListener('claude:export',e=>e.detail.setRows('#grid',Object.keys(cats).flatMap(k=>photos(k)).map(p=>({'Ảnh':p.t,'Album':cats[p.c]}))));
+
+try{const s=localStorage.getItem('pf-album');if(s&&cats[s])cur=s}catch(e){}
+applyInfo();draw();
+
+/* ---- saved content and edit mode ---- */
+let q=Promise.resolve();
+function saveS(){
+  if(!db||!sLoaded)return Promise.reject(new Error('Chưa tải xong dữ liệu, thử lại sau vài giây.'));
+  const data=JSON.parse(JSON.stringify(S));
+  q=q.then(()=>db.doc('site/settings').set(data));
+  return q;
+}
+function fillForm(){
+  $('e-brand').value=S.brand||'';$('e-hl').value=S.hl||$('hl').textContent;$('e-intro').value=S.intro||$('intro').textContent;
+  const w=S.ways.concat([['','','']]).slice(0,7);
+  $('e-ways').innerHTML=w.map((r,i)=>`<div class="wr"><input id="w${i}k" aria-label="Tên mục" placeholder="Tên mục (vd: Zalo)" value="${esc(r[0])}"><input id="w${i}v" aria-label="Nội dung" placeholder="Nội dung hiển thị" value="${esc(r[1])}"><input id="w${i}h" aria-label="Link" placeholder="Link (https://…), không bắt buộc" value="${esc(r[2])}"></div>`).join('');
+}
+$('ef').addEventListener('submit',async e=>{
+  e.preventDefault();
+  S.brand=$('e-brand').value.trim()||D.brand;S.hl=$('e-hl').value.trim();S.intro=$('e-intro').value.trim();
+  S.ways=[...$('e-ways').children].map((_,i)=>[$('w'+i+'k').value.trim(),$('w'+i+'v').value.trim(),$('w'+i+'h').value.trim()]).filter(r=>r[0]||r[1]);
+  $('emsg').textContent='Đang lưu…';
+  try{await saveS();applyInfo();$('emsg').textContent='Đã lưu. Khách mở trang sẽ thấy nội dung mới.'}catch(err){$('emsg').textContent='Chưa lưu được: '+(err.message||err)}
+});
+function setEd(on){
+  ed=on;document.body.classList.toggle('editing',on);
+  $('edbtn').textContent=on?'Xong, thoát chỉnh sửa':'Chỉnh sửa trang';
+  $('editor').hidden=!on;$('addbar').hidden=!on||!assets;
+  if(on){fillForm();$('editor').scrollIntoView()}
+  draw();
+}
+$('edbtn').addEventListener('click',()=>setEd(!ed));
+$('grid').addEventListener('change',async e=>{
+  const f=e.target.closest('figure');if(!f)return;const id=f.dataset.id,own=U.find(u=>u.id===id);
+  try{
+    if(e.target.matches('[data-cap]')){const t=e.target.value.trim();if(own)await db.doc('photos/'+id).update({t});else{S.caps[id]=t;await saveS()}}
+    if(e.target.matches('[data-alb]')){const c=e.target.value;if(own)await db.doc('photos/'+id).update({c});else{S.alb[id]=c;await saveS();draw()}}
+  }catch(err){$('upmsg').textContent='Chưa lưu được: '+(err.message||err)}
+});
+$('grid').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-del]');if(!b)return;
+  if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Bấm lần nữa để xóa';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='Xóa'}},4000);return}
+  const id=b.closest('figure').dataset.id,own=U.find(u=>u.id===id);
+  try{
+    if(own){await db.doc('photos/'+id).delete();if(own.asset&&assets)assets.delete(own.asset).catch(()=>{})}
+    else{S.hidden.push(id);await saveS();draw()}
+  }catch(err){$('upmsg').textContent='Chưa xóa được: '+(err.message||err)}
+});
+function shrink(file){
+  return new Promise((res)=>{
+    const img=new Image(),u=URL.createObjectURL(file);
+    img.onload=()=>{const m=2000,k=Math.min(1,m/Math.max(img.width,img.height));if(k===1&&file.size<2.5e6){URL.revokeObjectURL(u);return res(file)}
+      const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||file),'image/jpeg',.88)};
+    img.onerror=()=>{URL.revokeObjectURL(u);res(file)};img.src=u;
+  });
+}
+$('up').addEventListener('change',async e=>{
+  const fs=[...e.target.files];e.target.value='';if(!fs.length||!assets||!db)return;
+  let n=0;
+  for(const f of fs){
+    $('upmsg').textContent=`Đang tải ảnh ${n+1}/${fs.length}…`;
+    try{
+      const blob=await shrink(f);const a=await assets.upload(blob);
+      const id='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      await db.doc('photos/'+id).set({c:cur,t:f.name.replace(/\.[^.]+$/,''),asset:a.id,at:Date.now()});
+      n++;
+    }catch(err){$('upmsg').textContent='Lỗi khi tải '+f.name+': '+(err.message||err);return}
+  }
+  $('upmsg').textContent=`Đã thêm ${n} ảnh vào ${cats[cur]}. Sửa chú thích ngay dưới mỗi ảnh nhé.`;
+});
+
+(async()=>{
+  const c=window.claude;if(!c||!c.use)return;
+  db=await c.use('db');if(!db)return;
+  db.doc('site/settings').onSnapshot(snap=>{
+    if(snap.metadata&&snap.metadata.fromCache&&!snap.exists)return;
+    sLoaded=true;
+    if(snap.exists){const d=snap.data();S={...JSON.parse(JSON.stringify(D)),...JSON.parse(JSON.stringify(d))};S.hidden=S.hidden||[];S.caps=S.caps||{};S.alb=S.alb||{}}
+    applyInfo();if(!ed||!document.activeElement||!document.activeElement.closest('.ctl'))draw();
+  },()=>{sLoaded=false});
+  db.collection('photos').onSnapshot(snap=>{
+    U=snap.docs.map(d=>{const x=d.data();return{id:d.id,c:cats[x.c]?x.c:'canhan',t:String(x.t||''),asset:String(x.asset||''),src:'/_blob/'+encodeURIComponent(String(x.asset||'')),at:+x.at||0}}).sort((a,b)=>a.at-b.at);
+    if(!ed||!document.activeElement||!document.activeElement.closest('.ctl'))draw();
+  },()=>{});
+  const user=await c.use('user');
+  const can=user?((await user.canEdit())??false):false;
+  if(!can)return;
+  assets=await c.use('assets');
+  $('edbtn').hidden=false;
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
