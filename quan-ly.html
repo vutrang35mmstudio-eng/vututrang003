@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quản lý album · Chasi studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Be+Vietnam+Pro:wght@400;500;700&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#151515,#f2efec);--mute:light-dark(#5d5a57,#aaa5a0);--line:light-dark(#e6e2de,#2c2a28);--soft:light-dark(#f4f1ee,#1b1a19);--acc:light-dark(#c3242c,#ff5a5f)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 12px}
+h1{font-size:38px}h2{font-size:26px;margin-top:8px}
+a{color:inherit}
+.card{background:var(--soft);border-radius:10px;padding:20px;margin:20px 0}
+label{display:block;font-weight:500;margin:14px 0 6px}
+input,select{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;border:0;background:var(--acc);color:#fff;font:inherit;font-weight:500;cursor:pointer;margin-top:16px}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.hint{color:var(--mute);font-size:14px}
+#msg{margin-top:14px;font-weight:500}
+.prev{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.prev img{width:84px;height:84px;object-fit:cover;border-radius:6px}
+.alist{list-style:none;padding:0;margin:0}
+.alist li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.alist img{width:56px;height:56px;object-fit:cover;border-radius:6px;flex:none}
+.alist div{flex:1}
+.alist small{color:var(--mute)}
+.alist button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--acc);background:none;color:var(--acc);cursor:pointer}
+.alist button.sure{background:var(--acc);color:#fff}
+ol{padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+  <p><a href="./">← Về trang web</a></p>
+  <h1>Quản lý album</h1>
+  <p class="hint">Trang này chỉ dành cho bạn. Thêm ảnh xong, đợi khoảng 1–2 phút rồi tải lại trang web là thấy.</p>
+
+  <section class="card" id="keyBox">
+    <h2>Mã truy cập GitHub</h2>
+    <p class="hint">Chỉ cần nhập một lần trên máy này. Mã được lưu trong trình duyệt của bạn, không gửi đi đâu ngoài GitHub.</p>
+    <details><summary>Cách lấy mã</summary>
+      <ol>
+        <li>Đăng nhập GitHub tài khoản vutrang35mmstudio-eng, mở <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">trang tạo mã</a>.</li>
+        <li>Token name: gõ "web chasi". Expiration: chọn thời hạn dài nhất bạn muốn.</li>
+        <li>Repository access: chọn <b>Only select repositories</b> → <b>vututrang003</b>.</li>
+        <li>Permissions → Repository permissions → <b>Contents</b>: chọn <b>Read and write</b>.</li>
+        <li>Bấm <b>Generate token</b>, sao chép mã (bắt đầu bằng github_pat_) và dán vào ô dưới.</li>
+      </ol>
+    </details>
+    <label for="tok">Mã truy cập</label>
+    <input id="tok" type="password" autocomplete="off" placeholder="github_pat_...">
+    <button class="btn" id="saveTok" type="button">Lưu mã</button>
+    <p id="tokMsg" role="status"></p>
+  </section>
+
+  <section class="card" id="addBox" hidden>
+    <h2>Thêm ảnh</h2>
+    <label for="alb">Thêm vào</label>
+    <select id="alb"></select>
+    <div id="newFields">
+      <label for="muc">Mục</label>
+      <select id="muc"><option value="canhan">Ảnh cá nhân</option><option value="couple">Ảnh couple</option><option value="bau">Ảnh bầu</option></select>
+      <label for="ten">Tên khách (hiện trên trang)</label>
+      <input id="ten" placeholder="Ví dụ: Chị Phương Anh">
+    </div>
+    <label for="files">Chọn ảnh</label>
+    <input id="files" type="file" accept="image/*" multiple>
+    <p class="hint">Ảnh được thu nhỏ còn cạnh dài 2000px cho web nhẹ. Ảnh đầu tiên của album mới là ảnh bìa.</p>
+    <div class="prev" id="prev"></div>
+    <button class="btn" id="go" type="button">Tải ảnh lên</button>
+    <p id="msg" role="status"></p>
+  </section>
+
+  <section class="card" id="listBox" hidden>
+    <h2>Album hiện có</h2>
+    <ul class="alist" id="list"></ul>
+    <button class="btn ghost" id="logout" type="button">Xóa mã khỏi máy này</button>
+  </section>
+</main>
+<script>
+{
+const OWNER='vutrang35mmstudio-eng',REPO='vututrang003',BR='main',API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+const cats={canhan:'Ảnh cá nhân',couple:'Ảnh couple',bau:'Ảnh bầu'};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const slug=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'album';
+let tok='';try{tok=localStorage.getItem('gh-tok')||''}catch(e){}
+let ALB=[],sha=null,busy=false;
+
+const HEAD=`/*
+  DANH SÁCH ALBUM KHÁCH HÀNG
+  Cách dễ nhất: mở trang quan-ly.html trên web để thêm ảnh.
+  Mỗi album: muc ('canhan' | 'couple' | 'bau'), ten (tên khách), thumuc (thư mục trong anh/), anh (tên file, ảnh đầu là ảnh bìa).
+*/
+window.ALBUMS = `;
+
+async function gh(path,opt={}){
+  const r=await fetch(API+path.split('/').map(encodeURIComponent).join('/')+(opt.method?'':'?ref='+BR+'&t='+Date.now()),{...opt,headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.headers||{})}});
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}const err=new Error(r.status===401?'Mã truy cập không đúng hoặc đã hết hạn.':r.status===403||r.status===404?'Mã chưa có quyền ghi vào repo vututrang003 (kiểm tra mục Contents: Read and write).':(m||'Lỗi '+r.status));err.status=r.status;throw err}
+  return r.json();
+}
+const b64=s=>{const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.length;i+=8192)x+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(x)};
+const blob64=bl=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(bl)});
+
+async function load(){
+  const j=await gh('albums.js');sha=j.sha;
+  const txt=new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+  const w={};new Function('window',txt)(w);
+  ALB=(Array.isArray(w.ALBUMS)?w.ALBUMS:[]).filter(a=>a&&a.thumuc).map(a=>({muc:cats[a.muc]?a.muc:'canhan',ten:String(a.ten||''),thumuc:String(a.thumuc),anh:(a.anh||[]).map(String)}));
+  draw();
+}
+function draw(){
+  $('alb').innerHTML='<option value="">+ Album mới</option>'+ALB.map((a,i)=>`<option value="${i}">${esc(cats[a.muc])} · ${esc(a.ten)} (${a.anh.length} ảnh)</option>`).join('');
+  $('newFields').hidden=false;
+  $('list').innerHTML=ALB.length?ALB.map((a,i)=>`<li>${a.anh[0]?`<img src="anh/${esc(a.thumuc)}/${esc(a.anh[0])}" alt="">`:''}<div><b>${esc(a.ten)}</b><br><small>${esc(cats[a.muc])} · ${a.anh.length} ảnh</small></div><button type="button" data-del="${i}">Ẩn album</button></li>`).join(''):'<li class="hint">Chưa có album nào.</li>';
+}
+async function saveList(msg){
+  const body=HEAD+JSON.stringify(ALB,null,2)+';\n';
+  const r=await gh('albums.js',{method:'PUT',body:JSON.stringify({message:msg,content:b64(body),sha,branch:BR})});
+  sha=r.content.sha;
+}
+function shrink(file){
+  return new Promise(res=>{
+    const img=new Image(),u=URL.createObjectURL(file);
+    img.onload=()=>{const m=2000,k=Math.min(1,m/Math.max(img.width,img.height));
+      const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b),'image/jpeg',.88)};
+    img.onerror=()=>{URL.revokeObjectURL(u);res(null)};img.src=u;
+  });
+}
+function ready(on){$('keyBox').hidden=on;$('addBox').hidden=!on;$('listBox').hidden=!on}
+
+$('saveTok').addEventListener('click',async()=>{
+  tok=$('tok').value.trim();if(!tok)return;
+  $('tokMsg').textContent='Đang kiểm tra…';
+  try{await load();try{localStorage.setItem('gh-tok',tok)}catch(e){}$('tokMsg').textContent='';ready(true)}
+  catch(e){$('tokMsg').textContent=e.message}
+});
+$('logout').addEventListener('click',()=>{try{localStorage.removeItem('gh-tok')}catch(e){}tok='';$('tok').value='';ready(false)});
+$('alb').addEventListener('change',()=>{$('newFields').hidden=$('alb').value!==''});
+$('files').addEventListener('change',()=>{
+  $('prev').innerHTML='';for(const f of $('files').files){const im=document.createElement('img');im.alt='';im.src=URL.createObjectURL(f);$('prev').append(im)}
+});
+$('go').addEventListener('click',async()=>{
+  if(busy)return;const fs=[...$('files').files];
+  if(!fs.length){$('msg').textContent='Bạn chưa chọn ảnh.';return}
+  let a;const sel=$('alb').value;
+  if(sel===''){const ten=$('ten').value.trim();if(!ten){$('msg').textContent='Bạn nhập tên khách giúp mình nhé.';$('ten').focus();return}
+    let base=slug(ten),d=base,n=2;while(ALB.some(x=>x.thumuc===d))d=base+'-'+n++;
+    a={muc:$('muc').value,ten,thumuc:d,anh:[]};}
+  else a=ALB[+sel];
+  busy=true;$('go').disabled=true;
+  try{
+    await load();
+    if(sel!=='')a=ALB.find(x=>x.thumuc===a.thumuc)||a;
+    let next=a.anh.reduce((m,f)=>Math.max(m,parseInt(f)||0),0)+1;const added=[];
+    for(let i=0;i<fs.length;i++){
+      $('msg').textContent=`Đang tải ảnh ${i+1}/${fs.length}…`;
+      const bl=await shrink(fs[i]);if(!bl){$('msg').textContent='Không đọc được ảnh '+fs[i].name;continue}
+      const name=String(next++).padStart(2,'0')+'.jpg';
+      await gh(`anh/${a.thumuc}/${name}`,{method:'PUT',body:JSON.stringify({message:`Thêm ảnh ${a.ten}`,content:await blob64(bl),branch:BR})});
+      added.push(name);
+    }
+    if(added.length){
+      a.anh.push(...added);if(!ALB.includes(a))ALB.push(a);
+      $('msg').textContent='Đang cập nhật danh sách album…';
+      await saveList(`Cập nhật album ${a.ten}`);
+      $('msg').textContent=`Xong! Đã thêm ${added.length} ảnh vào album "${a.ten}". Khoảng 1–2 phút nữa web sẽ hiện ảnh mới.`;
+      $('files').value='';$('prev').innerHTML='';$('ten').value='';draw();
+    }
+  }catch(e){$('msg').textContent='Chưa tải được: '+e.message}
+  busy=false;$('go').disabled=false;
+});
+$('list').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-del]');if(!b||busy)return;
+  if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Bấm lần nữa để ẩn';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='Ẩn album'}},4000);return}
+  const a=ALB[+b.dataset.del];busy=true;
+  try{await load();ALB=ALB.filter(x=>x.thumuc!==a.thumuc);await saveList(`Ẩn album ${a.ten}`);draw();$('msg').textContent=`Đã ẩn album "${a.ten}" khỏi trang web.`}
+  catch(err){$('msg').textContent='Chưa ẩn được: '+err.message}
+  busy=false;
+});
+if(tok){load().then(()=>ready(true)).catch(e=>{$('tokMsg').textContent=e.message;ready(false)})}
+}
+</script>
+</body>
+</html>
